@@ -1,0 +1,24 @@
+# 大数据与权重（GitHub 单文件 100MB 限制；权重请用 Hugging Face 等）
+/data/
+/models/
+# runs 下训练 checkpoint（常 >50MB，易触发 GH001 大文件警告；硬上限 100MB）
+runs/**/model/*.pth
+*.log
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.eggs/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.env
+.env.*
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*~
+.nfs*

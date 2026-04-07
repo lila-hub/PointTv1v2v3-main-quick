@@ -1,0 +1,33 @@
+# Pointcept / 本仓库运行环境说明（与 pip requirements 不同，以 Conda 为主）
+#
+# 完整步骤请以 Pointcept 官方为准：Pointcept/README.md「Installation」
+# 本文件仅列出在本项目中跑 PTv1 / PTv2 / PTv3（ScanNet）时的常见约定。
+
+# --- 推荐：Conda 环境名 ---
+#   conda create -n pointcept python=3.8 -y
+#   conda activate pointcept
+
+# --- PyTorch（示例，按本机 CUDA 从 pytorch 频道选择）---
+#   conda install pytorch torchvision torchaudio pytorch-cuda=11.8 -c pytorch -c nvidia
+#   或使用 Pointcept README 中的固定版本，例如：
+#   conda install pytorch==1.12.1 torchvision==0.13.1 torchaudio==0.12.1 cudatoolkit=11.3 -c pytorch
+
+# --- Pointcept README 中的常用依赖（conda-forge / anaconda / pyg）---
+#   ninja, h5py, pyyaml, sharedarray, tensorboard, tensorboardx, yapf, addict, einops,
+#   scipy, plyfile, termcolor, timm
+#   pytorch-cluster, pytorch-scatter, pytorch-sparse (pyg)
+
+# --- 本仓库额外常用 ---
+#   pip install huggingface_hub
+#   （下载 Pointcept/scannet-compressed、Pointcept/PointTransformerV3 等）
+
+# --- 必须从源码编译（在 Pointcept 目录下）---
+#   cd Pointcept/libs/pointops && pip install -e .   # 或 python setup.py install
+#   具体见 Pointcept/README.md 中 pointops 与 CUDA 架构说明
+
+# --- 环境变量（训练/测试前）---
+#   export PYTHONPATH=/path/to/pointv3/Pointcept   # 或 cd Pointcept && export PYTHONPATH=./
+#   export CUDA_HOME=$CONDA_PREFIX                # 若编译扩展需要
+
+# --- Python 版本 ---
+#   建议 3.8（与上游 Pointcept 示例一致）
